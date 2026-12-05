@@ -24,12 +24,13 @@ typedef struct {
   winit_WindowEventType type;
 } winit_WindowEvent;
 
-typedef void (*winit_ResumedCallback)(const winit_ActiveEventLoop *event_loop,
-                                      void *user_data);
+typedef void (*winit_ResumedCallback)(
+    const winit_ActiveEventLoop *event_loop, void *user_data
+);
 
 typedef void (*winit_WindowEventCallback)(
-    const winit_ActiveEventLoop *event_loop, winit_WindowEvent window_event,
-    void *user_data);
+    const winit_ActiveEventLoop *event_loop, winit_WindowEvent window_event, void *user_data
+);
 
 typedef struct {
   void *user_data;
@@ -57,18 +58,22 @@ typedef struct {
   void *surface;
   void *display;
 } winit_WaylandHandle;
+
 typedef struct {
   uint64_t window;
   void *display;
 } winit_XlibHandle;
+
 typedef struct {
   uint32_t window;
   void *connection;
 } winit_XcbHandle;
+
 typedef struct {
   uintptr_t hwnd;
   uintptr_t hinstance;
 } winit_Win32Handle;
+
 
 typedef struct {
   winit_HandleType type;
