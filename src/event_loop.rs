@@ -15,6 +15,7 @@ pub enum WinitWindowEventType {
 
 #[repr(C)]
 pub struct WinitWindowEvent {
+    pub window_id: u64,
     pub event_type: WinitWindowEventType,
 }
 
@@ -59,6 +60,7 @@ impl ApplicationHandler for WinitNativeApp {
     ) {
         let winit_event = match event {
             WindowEvent::CloseRequested => WinitWindowEvent {
+                window_id: window_id.into(),
                 event_type: WinitWindowEventType::CloseRequested,
             },
             _ => return,

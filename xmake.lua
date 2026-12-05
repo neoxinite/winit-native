@@ -3,8 +3,10 @@ add_rules("mode.debug", "mode.release")
 after_build(function(target)
     if target:kind() == "binary" then
         os.cp(target:targetfile(), "$(projectdir)/" .. target:name() .. "." .. get_config("mode"))
+
     elseif target:kind() == "static" or target:kind() == "shared" then
         os.cp(target:targetfile(), "$(projectdir)/")
+
     end
 end)
 
@@ -13,18 +15,20 @@ add_includedirs("include/")
 
 
 target("winit-native")
-    -- config
-    set_kind("static")
+    ---@diagnostic disable-next-line
+    set_basename("winit_native")
+    set_kind("$(kind)")
+
     set_languages("c11")
     add_cflags("-Wall", "-Wextra")
-
-    -- public
     add_headerfiles("include/(winit-native/*.h)")
 
+
     on_load(function(target)
+        target:add("links", target:basename(), {public = true})
         target:add("linkdirs", target:targetdir(), {public = true})
-        target:add("links", target:name(), {public = true})
     end)
+
 
     on_build(function(target)
         local argv = {"build"}
@@ -34,10 +38,12 @@ target("winit-native")
 
         os.vrunv("cargo", argv)
 
-        local profile = is_mode("debug") and "debug" or "release"
-        libfile = path.join("target", profile, "libwinit_native.a")
+        local mode = is_mode("debug") and "debug" or "release"
+        libfile = path.join("target", mode, path.filename(target:targetfile()))
 
+        ---@diagnostic disable-next-line
         os.mkdir(path.directory(target:targetfile()))
+        ---@diagnostic disable-next-line
         os.cp(libfile, target:targetfile())
     end)
 

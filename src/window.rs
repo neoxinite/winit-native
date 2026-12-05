@@ -45,6 +45,11 @@ pub unsafe extern "C" fn winit_Window_new(
 }
 
 #[unsafe(no_mangle)]
+pub unsafe extern "C" fn winit_Window_id(window: *const WinitWindow) -> u64 {
+    unsafe { window.as_ref() }.map_or(0, |w| w.inner.id().into())
+}
+
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn winit_Window_drop(window: *mut WinitWindow) {
     if !window.is_null() {
         unsafe {

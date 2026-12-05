@@ -24,6 +24,7 @@ typedef enum {
 
 
 typedef struct {
+    uint64_t window_id;
     winit_WindowEventType type;
 } winit_WindowEvent;
 
@@ -63,6 +64,7 @@ winit_Result winit_EventLoop_exit(const winit_ActiveEventLoop* event_loop);
 void winit_EventLoop_drop(winit_EventLoop* event_loop);
 
 winit_Window* winit_Window_new(const winit_ActiveEventLoop* active_event_loop, winit_WindowAttributes window_attributes);
+uint64_t winit_Window_id(const winit_Window* window);
 void winit_Window_drop(winit_Window* window);
 
 #ifdef __cplusplus

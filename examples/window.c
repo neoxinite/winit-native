@@ -8,7 +8,7 @@ typedef struct {
 
 void on_resumed(const winit_ActiveEventLoop* event_loop, void* user_data) {
     State* state = (State*) user_data;
-    
+
     winit_WindowAttributes wa = {
         .title = "winit-native window",
         .width = 640,
@@ -20,6 +20,7 @@ void on_resumed(const winit_ActiveEventLoop* event_loop, void* user_data) {
 
 void on_window_event(const winit_ActiveEventLoop* event_loop, winit_WindowEvent window_event, void* user_data) {
     if (window_event.type == WINIT_WINDOW_EVENT_CLOSE_REQUESTED) {
+        printf("Window close requested for ID: %lu\n", window_event.window_id);
         winit_EventLoop_exit(event_loop);
     }
 }
