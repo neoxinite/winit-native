@@ -1,4 +1,13 @@
-add_requires("cargo::winit 0.30.13")
+add_rules("mode.debug", "mode.release")
+
+after_build(function(target)
+    if target:kind() == "binary" then
+        os.cp(target:targetfile(), "$(projectdir)/" .. target:name() .. get_config("mode"))
+    elseif target:kind() == "static" or target:kind() == "shared" then
+        os.cp(target:targetfile(), "$(projectdir)/" .. target:name())
+    end
+end)
+
 
 target("winit-native")
     -- config
@@ -9,6 +18,17 @@ target("winit-native")
     -- public
     add_headerfiles("include/(winit-native/*.h)")
 
-    -- source
-    add_files("src/*.rs")
-    add_packages("cargo::winit")
+    on_build(function(target)
+        local argv = {"build"}
+        if is_mode("release") then
+            table.insert(argv, "--release")
+        end
+
+        os.vrunv("cargo", argv)
+
+        local profile = is_mode("debug") and "debug" or "release"
+        libfile = path.join("target", profile, "libwinit_native.a")
+
+        os.mkdir(path.directory(target:targetfile()))
+        os.cp(libfile, target:targetfile())
+    end)
