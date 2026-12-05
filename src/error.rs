@@ -9,6 +9,7 @@ pub enum WinitResult {
     None = 1,
     Success = 0,
     NullPointer = -1,
+    EventLoopError = -2,
 }
 
 thread_local! {
@@ -18,7 +19,7 @@ thread_local! {
 
 pub(crate) fn set_last_error(wr: WinitResult, msg: impl ToString) {
     let cstr = CString::new(msg.to_string()).ok();
-    LAST_ERROR.with_borrow_mut(|err| *err = (code, cstr));
+    LAST_ERROR.with_borrow_mut(|err| *err = (wr, cstr));
 }
 
 #[unsafe(no_mangle)]
