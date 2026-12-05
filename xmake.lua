@@ -2,7 +2,7 @@ add_rules("mode.debug", "mode.release")
 
 after_build(function(target)
     if target:kind() == "binary" then
-        os.cp(target:targetfile(), "$(projectdir)/" .. target:name() .. get_config("mode"))
+        os.cp(target:targetfile(), "$(projectdir)/" .. target:name() .. "." .. get_config("mode"))
     elseif target:kind() == "static" or target:kind() == "shared" then
         os.cp(target:targetfile(), "$(projectdir)/")
     end
@@ -20,6 +20,11 @@ target("winit-native")
 
     -- public
     add_headerfiles("include/(winit-native/*.h)")
+
+    on_load(function(target)
+        target:add("linkdirs", target:targetdir(), {public = true})
+        target:add("links", target:name(), {public = true})
+    end)
 
     on_build(function(target)
         local argv = {"build"}

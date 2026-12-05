@@ -1,4 +1,8 @@
-pub struct WinitEventLoop {}
+use winit::event_loop::EventLoop;
+
+pub struct WinitEventLoop {
+    pub(crate) inner: EventLoop<()>,
+}
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn winit_EventLoop_new() -> *mut WinitEventLoop {
