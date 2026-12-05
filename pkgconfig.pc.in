@@ -1,0 +1,10 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: winit-native
+Description: Native C bindings to Rust windowing crate winit
+Version: 0.1.0
+Libs: -L${libdir} -lwinit-native
+Cflags: -I${includedir}
