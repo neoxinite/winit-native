@@ -4,9 +4,12 @@ after_build(function(target)
     if target:kind() == "binary" then
         os.cp(target:targetfile(), "$(projectdir)/" .. target:name() .. get_config("mode"))
     elseif target:kind() == "static" or target:kind() == "shared" then
-        os.cp(target:targetfile(), "$(projectdir)/" .. target:name())
+        os.cp(target:targetfile(), "$(projectdir)/")
     end
 end)
+
+
+add_includedirs("include/")
 
 
 target("winit-native")

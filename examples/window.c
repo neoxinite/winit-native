@@ -1,0 +1,6 @@
+#include "winit-native/winit-native.h"
+#include <stdlib.h>
+
+int main() {
+    return EXIT_SUCCESS;
+}
