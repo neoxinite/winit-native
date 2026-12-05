@@ -9,14 +9,12 @@ int main() {
         .height = 480,
         .resizable = true
     };
+
     winit_EventLoop* el = winit_EventLoop_new();
+    printf("Event-loop pointer: %p\n", el);
+
     winit_Window* win = winit_Window_new(el, wa);
-    printf("%p\n", win);
-
-    // what functions does return status
-    // and are they Result<T, U>
-
-    // well in c canonical shit is to return Type* anyway
+    printf("Window pointer: %p\n", win);
 
     winit_Window_drop(win);
     winit_EventLoop_drop(el);

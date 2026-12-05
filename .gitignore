@@ -3,3 +3,8 @@
 /.xmake
 /Cargo.lock
 /compile_commands.json
+/*.debug
+/*.release
+/*.o
+/*.a
+/*.so
