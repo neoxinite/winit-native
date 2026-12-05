@@ -37,6 +37,7 @@ int main() {
 
     winit_EventLoop_run(el, wc);
 
+    winit_Window_drop(state.window);
     winit_EventLoop_drop(el);
 
     return EXIT_SUCCESS;
