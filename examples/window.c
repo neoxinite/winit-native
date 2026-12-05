@@ -25,7 +25,7 @@ void on_window_event(const winit_ActiveEventLoop* event_loop, winit_WindowEvent 
 }
 
 int main() {
-    State state;
+    State state = {0};
     winit_WindowCallbacks wc = {
         .user_data = &state,
         .resumed = on_resumed,
