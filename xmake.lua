@@ -49,8 +49,13 @@ target("winit-native")
         os.cp(libfile, target:targetfile())
     end)
 
+target_end()
 
 
-target("window")
-    add_files("examples/window.c")
-    add_deps("winit-native")
+
+add_requires("libsdl3", {system = true, optional = true})
+
+-- basic window test
+target("window") add_files("tests/window.c") add_deps("winit-native")
+-- gluing with sdl
+target("sdl") add_files("tests/sdl.c") add_deps("winit-native") add_packages("libsdl3")
