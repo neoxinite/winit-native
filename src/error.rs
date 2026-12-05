@@ -6,7 +6,7 @@ use std::{
 #[repr(i32)]
 #[derive(Clone, Copy)]
 pub enum WinitResult {
-    None = 1,
+    #[allow(unused)] None = 1,
     Success = 0,
     NullPointer = -1,
     EventLoopError = -2,
