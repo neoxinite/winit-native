@@ -10,6 +10,7 @@ pub enum WinitResult {
     Success = 0,
     NullPointer = -1,
     EventLoopError = -2,
+    OsError = -3,
 }
 
 thread_local! {
