@@ -2,3 +2,4 @@
 /build
 /.xmake
 /Cargo.lock
+/compile_commands.json

@@ -35,3 +35,9 @@ target("winit-native")
         os.mkdir(path.directory(target:targetfile()))
         os.cp(libfile, target:targetfile())
     end)
+
+
+
+target("window")
+    add_files("examples/window.c")
+    add_deps("winit-native")
